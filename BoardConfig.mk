@@ -38,3 +38,4 @@ TARGET_BOARD_INFO_FILE := device/yuxin/k01/board-info.txt
 TARGET_OTA_ASSERT_DEVICE := k01,s630bw_yuxin_k01
 MTK_BOARD_PLATFORMS := mt6735
 include vendor/yuxin/k01/BoardConfigVendor.mk
+BOARD_SEPOLICY_DIRS += device/yuxin/k01/sepolicy
