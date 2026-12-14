@@ -3,3 +3,4 @@
 /dev/block/platform/mtk-msdc.0/11230000.msdc0/by-name/protect1 /protect_f ext4 noatime,nosuid,nodev wait
 /dev/block/platform/mtk-msdc.0/11230000.msdc0/by-name/protect2 /protect_s ext4 noatime,nosuid,nodev wait
 /dev/block/platform/mtk-msdc.0/11230000.msdc0/by-name/nvdata /nvdata ext4 noatime,nosuid,nodev wait
+/devices/mtk-msdc.0/11240000.msdc1/mmc_host/mmc1* auto auto defaults voldmanaged=sdcard1:auto,encryptable=userdata
