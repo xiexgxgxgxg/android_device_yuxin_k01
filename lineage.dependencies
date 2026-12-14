@@ -1,0 +1,14 @@
+[
+    {
+        "repository": "xiexgxgxgxg/android_hardware_yuxin_k01",
+        "target_path": "hardware/yuxin/k01",
+        "revision": "lineage-18.1",
+        "remote": "github"
+    },
+    {
+        "repository": "xiexgxgxgxg/android_vendor_yuxin_k01",
+        "target_path": "vendor/yuxin/k01",
+        "revision": "lineage-18.1",
+        "remote": "github"
+    }
+]

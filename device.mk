@@ -1,14 +1,14 @@
 LOCAL_PATH := device/yuxin/k01
 PRODUCT_AAPT_CONFIG := normal mdpi
 PRODUCT_AAPT_PREF_CONFIG := mdpi
-PRODUCT_CHARACTERISTICS := nosdcard
+PRODUCT_CHARACTERISTICS := tablet
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/fstab.first_stage:$(TARGET_COPY_OUT_RAMDISK)/fstab.mt6735 \
     $(LOCAL_PATH)/fstab.mt6735:root/fstab.mt6735 \
     $(LOCAL_PATH)/init.mt6735.rc:root/init.mt6735.rc \
     frameworks/native/data/etc/android.hardware.touchscreen.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.touchscreen.xml
 PRODUCT_PROPERTY_OVERRIDES += \
-    ro.sf.lcd_density=160 \
+    ro.sf.lcd_density=140 \
     ro.radio.noril=true \
     ro.hardware.egl=swiftshader \
     ro.opengles.version=196608 \
@@ -21,7 +21,9 @@ PRODUCT_PACKAGES += \
     android.hardware.graphics.allocator@2.0-service \
     android.hardware.graphics.composer@2.1-service \
     android.hardware.health@2.1-service \
-    android.hardware.light@2.0-service \
     android.hardware.power@1.0-service \
     android.hardware.audio@2.0-impl android.hardware.audio.service \
     audio.primary.default audio.r_submix.default
+
+$(call inherit-product, hardware/yuxin/k01/hardware.mk)
+$(call inherit-product, vendor/yuxin/k01/yuxin_k01-vendor.mk)
