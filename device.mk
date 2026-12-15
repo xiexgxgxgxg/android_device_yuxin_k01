@@ -63,3 +63,11 @@ PRODUCT_COPY_FILES += \
 # Keep the tablet layout while exposing the K01 cellular radio.
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.telephony.gsm.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.telephony.gsm.xml
+
+# The stock MRA58K image enables two logical SIM slots on one MD1 modem.
+SIM_COUNT := 2
+PRODUCT_PROPERTY_OVERRIDES += \
+    ro.telephony.sim.count=$(SIM_COUNT) \
+    persist.radio.multisim.config=dsds \
+    ro.mtk_enable_md1=1 \
+    ro.mtk_lte_support=1
