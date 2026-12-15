@@ -1,18 +1,23 @@
 diff --git a/src/org/lineageos/lineageparts/input/ButtonSettings.java b/src/org/lineageos/lineageparts/input/ButtonSettings.java
-index 613e847..ac24052 100644
+index 613e847..53543ce 100644
 --- a/src/org/lineageos/lineageparts/input/ButtonSettings.java
 +++ b/src/org/lineageos/lineageparts/input/ButtonSettings.java
-@@ -269,6 +269,16 @@ public class ButtonSettings extends SettingsPreferenceFragment
+@@ -269,6 +269,21 @@ public class ButtonSettings extends SettingsPreferenceFragment
              mDisableNavigationKeys.setDisableDependentsState(true);
          } else {
              prefScreen.removePreference(mDisableNavigationKeys);
 +            // K01 has no key-disabler HAL. Keep physical keys available as a fallback.
 +            if ("k01".equals(android.os.Build.DEVICE)) {
-+                SwitchPreference navbar = new lineageos.preference.LineageSystemSettingSwitchPreference(
-+                        getPreferenceManager().getContext());
++                SwitchPreference navbar = new SwitchPreference(getPreferenceManager().getContext());
 +                navbar.setKey(LineageSettings.System.FORCE_SHOW_NAVBAR);
 +                navbar.setTitle(R.string.disable_navkeys_title);
-+                navbar.setDefaultValue(false);
++                navbar.setPersistent(false);
++                navbar.setChecked(LineageSettings.System.getIntForUser(resolver,
++                        LineageSettings.System.FORCE_SHOW_NAVBAR, 0, UserHandle.USER_CURRENT) != 0);
++                navbar.setOnPreferenceChangeListener((preference, value) ->
++                        LineageSettings.System.putIntForUser(resolver,
++                                LineageSettings.System.FORCE_SHOW_NAVBAR,
++                                (Boolean) value ? 1 : 0, UserHandle.USER_CURRENT));
 +                navbar.setOrder(0);
 +                prefScreen.addPreference(navbar);
 +            }
