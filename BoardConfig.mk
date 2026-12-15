@@ -40,3 +40,8 @@ MTK_BOARD_PLATFORMS := mt6735
 include vendor/yuxin/k01/BoardConfigVendor.mk
 BOARD_SEPOLICY_DIRS += device/yuxin/k01/sepolicy
 DEVICE_MANIFEST_FILE += device/yuxin/k01/manifest.xml
+
+# Return to the working recovery if Android init aborts during bring-up.
+ifeq ($(TARGET_BUILD_VARIANT),eng)
+BOARD_KERNEL_CMDLINE += androidboot.init_fatal_reboot_target=recovery
+endif
