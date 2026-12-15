@@ -50,3 +50,8 @@ allowxperm rild k01_mux_devpts:chr_file ioctl unpriv_tty_ioctls;
 allow rild k01_md_device:chr_file rw_file_perms;
 get_prop({ k01_md k01_fsd }, radio_prop)
 set_prop(k01_mux, radio_prop)
+
+# The file service waits for mtk.md1.status before servicing MD1 requests.
+get_prop(k01_fsd, k01_md_prop)
+allow { k01_md k01_fsd } system_data_file:lnk_file read;
+allow k01_md sysfs:file r_file_perms;
