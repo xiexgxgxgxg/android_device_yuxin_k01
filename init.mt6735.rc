@@ -14,3 +14,23 @@ on init
     mount functionfs adb /dev/usb-ffs/adb uid=2000,gid=2000
     write /sys/class/android_usb/android0/f_ffs/aliases adb
     setprop sys.usb.ffs.aio_compat 1
+
+on post-fs-data
+    write /sys/module/firmware_class/parameters/path /vendor/firmware
+    start vendor.k01-wmt
+
+service vendor.k01-wmt /vendor/bin/wmt_loader
+    class core
+    user root
+    group system
+    disabled
+    oneshot
+
+on property:init.svc.vendor.k01-wmt=stopped
+    start vendor.k01-conn
+
+service vendor.k01-conn /vendor/bin/6620_launcher -p /vendor/firmware/
+    class core
+    user system
+    group system
+    disabled

@@ -1,2 +1,5 @@
 # Codec2 clients allocate shared buffers through the legacy ION device.
 /dev/ion 0666 system graphics
+/dev/wmtdetect 0660 system system
+/dev/stpwmt 0660 system system
+/dev/wmtWifi 0660 wifi wifi
