@@ -55,3 +55,5 @@ set_prop(k01_mux, radio_prop)
 get_prop(k01_fsd, k01_md_prop)
 allow { k01_md k01_fsd } system_data_file:lnk_file read;
 allow k01_md sysfs:file r_file_perms;
+# The legacy fs daemon takes a suspend blocker before serving requests.
+wakelock_use(k01_fsd)
