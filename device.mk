@@ -14,7 +14,7 @@ PRODUCT_PROPERTY_OVERRIDES += \
     ro.opengles.version=196608 \
     ro.config.low_ram=true
 PRODUCT_PACKAGES += \
-    gralloc.default \
+    gralloc.mt6735 \
     libEGL_swiftshader libGLESv1_CM_swiftshader libGLESv2_swiftshader \
     android.hardware.graphics.mapper@2.0-impl \
     android.hardware.graphics.allocator@2.0-impl \
