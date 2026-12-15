@@ -56,3 +56,7 @@ PRODUCT_PACKAGES += \
 ifeq ($(TARGET_BUILD_VARIANT),eng)
 PRODUCT_REQUIRES_INSECURE_EXECMEM_FOR_SWIFTSHADER := true
 endif
+
+# Trebuchet requests AppWidgetManager when loading the workspace.
+PRODUCT_COPY_FILES += \
+    frameworks/native/data/etc/android.software.app_widgets.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.app_widgets.xml
