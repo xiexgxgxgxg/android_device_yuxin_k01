@@ -9,7 +9,6 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.touchscreen.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.touchscreen.xml
 PRODUCT_PROPERTY_OVERRIDES += \
     ro.sf.lcd_density=140 \
-    ro.radio.noril=true \
     ro.hardware.egl=swiftshader \
     ro.opengles.version=196608 \
     ro.config.low_ram=true
@@ -60,3 +59,7 @@ endif
 # Trebuchet requests AppWidgetManager when loading the workspace.
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.software.app_widgets.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.app_widgets.xml
+
+# Keep the tablet layout while exposing the K01 cellular radio.
+PRODUCT_COPY_FILES += \
+    frameworks/native/data/etc/android.hardware.telephony.gsm.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.telephony.gsm.xml
