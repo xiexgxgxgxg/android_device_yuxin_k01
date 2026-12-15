@@ -1,0 +1,17 @@
+diff --git a/device/src/controller.cc b/device/src/controller.cc
+index 32f418a70..1dc087b04 100644
+--- a/device/src/controller.cc
++++ b/device/src/controller.cc
+@@ -144,6 +144,12 @@ static future_t* start_up(void) {
+       features_classic, MAX_FEATURES_CLASSIC_PAGE_COUNT);
+ 
+   CHECK(page_number == 0);
++  // The K01 MT6627 firmware reports a phantom feature page 2. Requests
++  // for that page return HCI_ERR_PARAM_OUT_OF_RANGE and abort Android.
++  if (property_get_bool("ro.vendor.bluetooth.k01_cap_feature_pages", false) &&
++      last_features_classic_page_index > 1) {
++    last_features_classic_page_index = 1;
++  }
+   page_number++;
+ 
+   // Inform the controller what page 0 features we support, based on what

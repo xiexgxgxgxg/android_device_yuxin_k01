@@ -100,3 +100,6 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PROPERTY_OVERRIDES += \
     ro.vendor.bluetooth.factory_bdaddr_file=/nvdata/APCFG/APRDEB/BT_Addr \
     ro.vendor.bt.init=Ready
+
+# The controller exposes classic feature pages 0 and 1 only.
+PRODUCT_PROPERTY_OVERRIDES += ro.vendor.bluetooth.k01_cap_feature_pages=true
