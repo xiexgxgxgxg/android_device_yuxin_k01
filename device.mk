@@ -100,3 +100,7 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PROPERTY_OVERRIDES += \
     ro.vendor.bluetooth.factory_bdaddr_file=/nvdata/APCFG/APRDEB/BT_Addr \
     ro.vendor.bt.init=Ready
+
+# Start UsbService for the Connected Devices settings dashboard.
+PRODUCT_COPY_FILES += \
+    frameworks/native/data/etc/android.hardware.usb.accessory.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.usb.accessory.xml
