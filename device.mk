@@ -104,3 +104,12 @@ PRODUCT_PROPERTY_OVERRIDES += \
 # Start UsbService for the Connected Devices settings dashboard.
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.usb.accessory.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.usb.accessory.xml
+
+# MT6737M uses one modem with two legacy RIL sockets.
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/zz-k01-radio.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/zz-k01-radio.rc
+PRODUCT_PROPERTY_OVERRIDES += \
+    ril.current.share_modem=2 \
+    ril.first.md=1 \
+    ril.external.md=0 \
+    ril.telephony.mode=0

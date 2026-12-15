@@ -4,3 +4,6 @@
 /dev/stpwmt 0660 system system
 /dev/wmtWifi 0660 wifi wifi
 /dev/stpbt 0660 bluetooth bluetooth
+/dev/ttyC0 0660 radio radio
+/dev/ccci_ioctl0 0660 radio radio
+/dev/ccci_ipc_5 0660 radio radio
