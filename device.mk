@@ -46,3 +46,8 @@ endif
 # Start WifiService before Lineage profiles register their network triggers.
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.wifi.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.wifi.xml
+
+# Use AOSP software services until the original secure HALs are supported.
+PRODUCT_PACKAGES += \
+    android.hardware.keymaster@4.0-service \
+    android.hardware.gatekeeper@1.0-service.software
