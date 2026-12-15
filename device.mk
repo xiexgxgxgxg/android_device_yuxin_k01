@@ -51,3 +51,8 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += \
     android.hardware.keymaster@4.0-service \
     android.hardware.gatekeeper@1.0-service.software
+
+# The engineering build uses the SwiftShader JIT for software rendering.
+ifeq ($(TARGET_BUILD_VARIANT),eng)
+PRODUCT_REQUIRES_INSECURE_EXECMEM_FOR_SWIFTSHADER := true
+endif
