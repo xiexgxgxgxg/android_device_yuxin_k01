@@ -1,12 +1,10 @@
 # Replace the generic legacy service after rild.legacy.rc has been parsed.
-service ril-daemon /vendor/bin/hw/rild -l /vendor/lib64/libril_k01_shim.so -- -d /dev/ttyC0
+service ril-daemon /vendor/bin/hw/k01-rild -l /vendor/lib64/libril_k01_shim.so -- -d /dev/ttyC0
     override
     class main
     user radio
     group radio cache inet misc audio log readproc wakelock
     capabilities BLOCK_SUSPEND NET_ADMIN NET_RAW
-    setenv LD_LIBRARY_PATH /vendor/lib64/k01-radio:/vendor/lib64
-    setenv LD_PRELOAD /vendor/lib64/libril_k01_shim.so
     disabled
 
 on post-fs-data
@@ -28,7 +26,6 @@ service ccci_fsd /vendor/bin/k01-radio/ccci_fsd 0
     class core
     user root
     group system radio
-    setenv LD_LIBRARY_PATH /vendor/lib/k01-radio:/vendor/lib
     disabled
     oneshot
 
@@ -36,7 +33,6 @@ service ccci_mdinit /vendor/bin/k01-radio/ccci_mdinit 0
     class core
     user root
     group system radio
-    setenv LD_LIBRARY_PATH /vendor/lib/k01-radio:/vendor/lib
     disabled
     oneshot
 
@@ -48,7 +44,6 @@ service gsm0710muxd /vendor/bin/k01-radio/gsm0710muxd -s /dev/ttyC0 -f 512 -n 8 
     user root
     group radio cache inet misc
     capabilities CHOWN SETUID SETGID FOWNER
-    setenv LD_LIBRARY_PATH /vendor/lib/k01-radio:/vendor/lib
     disabled
     oneshot
 

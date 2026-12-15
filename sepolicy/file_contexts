@@ -13,3 +13,4 @@
 /dev/ccci_(monitor|ipc_5|ioctl0|ioctl1|system|rpc)    u:object_r:k01_md_device:s0
 /dev/ttyC0    u:object_r:k01_mux_device:s0
 /dev/radio(/.*)?    u:object_r:k01_radio_dir:s0
+/(vendor|system/vendor)/bin/hw/k01-rild    u:object_r:rild_exec:s0
