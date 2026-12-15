@@ -1,0 +1,27 @@
+diff --git a/bluetooth/1.0/default/bluetooth_address.cc b/bluetooth/1.0/default/bluetooth_address.cc
+index 93a546995..46083ad9d 100644
+--- a/bluetooth/1.0/default/bluetooth_address.cc
++++ b/bluetooth/1.0/default/bluetooth_address.cc
+@@ -81,6 +81,22 @@ bool BluetoothAddress::get_local_address(uint8_t* local_addr) {
+     return true;
+   }
+ 
++  // Some controllers store the factory address as the first six raw bytes.
++  if (property_get("ro.vendor.bluetooth.factory_bdaddr_file", property, NULL)) {
++    int addr_fd = open(property, O_RDONLY | O_CLOEXEC);
++    if (addr_fd != -1) {
++      uint8_t address[kBytes];
++      ssize_t bytes_read = TEMP_FAILURE_RETRY(read(addr_fd, address, sizeof(address)));
++      close(addr_fd);
++      const uint8_t zero_bdaddr[kBytes] = {};
++      if (bytes_read == kBytes && !(address[0] & 1) &&
++          memcmp(address, zero_bdaddr, sizeof(address)) != 0) {
++        memcpy(local_addr, address, sizeof(address));
++        return true;
++      }
++    }
++  }
++
+   // No factory BDADDR found. Look for a previously stored BDA.
+   if (property_get(PERSIST_BDADDR_PROPERTY, property, NULL) &&
+       string_to_bytes(property, local_addr)) {

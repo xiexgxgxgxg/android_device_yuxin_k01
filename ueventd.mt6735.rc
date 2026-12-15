@@ -3,3 +3,4 @@
 /dev/wmtdetect 0660 system system
 /dev/stpwmt 0660 system system
 /dev/wmtWifi 0660 wifi wifi
+/dev/stpbt 0660 bluetooth bluetooth

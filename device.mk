@@ -92,3 +92,11 @@ PRODUCT_PACKAGES += android.hardware.wifi@1.0-service wpa_supplicant libwpa_clie
 PRODUCT_PROPERTY_OVERRIDES += wifi.interface=wlan0
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/wpa_supplicant.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/wpa_supplicant.conf
+
+# The stock STP controller uses a 32-bit Bluetooth HAL.
+PRODUCT_COPY_FILES += \
+    frameworks/native/data/etc/android.hardware.bluetooth.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.bluetooth.xml \
+    frameworks/native/data/etc/android.hardware.bluetooth_le.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.bluetooth_le.xml
+PRODUCT_VENDOR_PROPERTIES += \
+    ro.vendor.bluetooth.factory_bdaddr_file=/nvdata/APCFG/APRDEB/BT_Addr \
+    ro.vendor.bt.init=Ready

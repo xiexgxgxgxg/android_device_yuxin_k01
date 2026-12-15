@@ -1,0 +1,5 @@
+type k01_stpbt_device, dev_type;
+allow hal_bluetooth_default k01_stpbt_device:chr_file rw_file_perms;
+allow hal_bluetooth_default nvdata_file:dir search;
+allow hal_bluetooth_default nvdata_file:file r_file_perms;
+get_prop(hal_bluetooth_default, k01_wmt_prop)

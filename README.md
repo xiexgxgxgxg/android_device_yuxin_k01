@@ -5,6 +5,7 @@ Initial engineering target for the MT6737M translator. The display is 240×320. 
 Build xiexgxgxgxg/android_kernel_yuxin_k01 on lineage-18.1 using build-k01-lineage.sh and GCC 4.9. From the LineageOS source root run
 
     git -C system/libhidl apply "$PWD/device/yuxin/k01/patches/libhidl-k01.patch"
+    git -C hardware/interfaces apply "$PWD/device/yuxin/k01/patches/bluetooth-address.patch"
     device/yuxin/k01/install-kernel.py /absolute/kernel-out/arch/arm64/boot/Image.gz-dtb
     source build/envsetup.sh
     lunch lineage_k01-eng
