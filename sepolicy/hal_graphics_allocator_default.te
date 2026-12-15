@@ -1,0 +1,3 @@
+# The legacy gralloc module maps fb0 for framebuffer allocations.
+allow hal_graphics_allocator_default graphics_device:dir search;
+allow hal_graphics_allocator_default graphics_device:chr_file { getattr ioctl map open read write };
