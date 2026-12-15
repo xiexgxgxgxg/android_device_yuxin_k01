@@ -24,7 +24,7 @@ PRODUCT_PACKAGES += \
     android.hardware.power@1.0-impl \
     android.hardware.power@1.0-service \
     android.hardware.audio@6.0-impl android.hardware.audio.effect@6.0-impl android.hardware.audio.service \
-    audio.primary.default audio.r_submix.default
+    audio.primary.mt6735 audio.r_submix.default
 
 $(call inherit-product, hardware/yuxin/k01/hardware.mk)
 $(call inherit-product, vendor/yuxin/k01/yuxin_k01-vendor.mk)
