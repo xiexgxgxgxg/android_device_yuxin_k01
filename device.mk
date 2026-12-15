@@ -6,6 +6,7 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/fstab.first_stage:$(TARGET_COPY_OUT_RAMDISK)/fstab.mt6735 \
     $(LOCAL_PATH)/fstab.mt6735:root/fstab.mt6735 \
     $(LOCAL_PATH)/init.mt6735.rc:root/init.mt6735.rc \
+    $(LOCAL_PATH)/ueventd.mt6735.rc:$(TARGET_COPY_OUT_VENDOR)/ueventd.rc \
     frameworks/native/data/etc/android.hardware.touchscreen.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.touchscreen.xml
 PRODUCT_PROPERTY_OVERRIDES += \
     ro.sf.lcd_density=140 \
