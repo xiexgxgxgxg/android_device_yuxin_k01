@@ -1,0 +1,2 @@
+persist.mtk.wcn.combo.chipid u:object_r:k01_wmt_prop:s0 exact string
+service.wcn.driver.ready u:object_r:k01_wmt_prop:s0 exact string

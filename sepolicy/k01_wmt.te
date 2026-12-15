@@ -8,3 +8,7 @@ allow k01_wmt k01_wifi_device:chr_file rw_file_perms;
 allow k01_wmt vendor_file:dir r_dir_perms;
 allow k01_wmt vendor_file:file r_file_perms;
 allow hal_wifi_default k01_wifi_device:chr_file rw_file_perms;
+
+# Legacy loader and launcher exchange chip detection and readiness.
+vendor_internal_prop(k01_wmt_prop)
+set_prop(k01_wmt, k01_wmt_prop)
