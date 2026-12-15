@@ -1,0 +1,52 @@
+type k01_gate, domain;
+type k01_gate_exec, exec_type, vendor_file_type, file_type;
+type k01_fsd, domain;
+type k01_fsd_exec, exec_type, vendor_file_type, file_type;
+type k01_md, domain;
+type k01_md_exec, exec_type, vendor_file_type, file_type;
+type k01_mux, domain;
+type k01_mux_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(k01_gate)
+init_daemon_domain(k01_fsd)
+init_daemon_domain(k01_md)
+init_daemon_domain(k01_mux)
+
+type k01_ccci_sysfs, fs_type, sysfs_type;
+type k01_fsd_device, dev_type;
+type k01_md_device, dev_type;
+type k01_mux_device, dev_type;
+type k01_radio_dir, dev_type;
+type protect_f_data_file, file_type;
+type protect_s_data_file, file_type;
+vendor_internal_prop(k01_gate_prop)
+vendor_internal_prop(k01_md_prop)
+set_prop(k01_gate, k01_gate_prop)
+get_prop(k01_md, k01_gate_prop)
+set_prop(k01_md, k01_md_prop)
+get_prop({ k01_mux rild }, k01_md_prop)
+allow k01_gate { nvdata_file protect_f_data_file protect_s_data_file }:dir { search getattr };
+allow k01_gate nvdata_file:file getattr;
+allow { k01_gate k01_md k01_fsd k01_mux } k01_ccci_sysfs:dir search;
+allow { k01_gate k01_fsd k01_mux } k01_ccci_sysfs:file r_file_perms;
+allow k01_md k01_ccci_sysfs:file rw_file_perms;
+allow k01_md k01_md_device:chr_file rw_file_perms;
+allow k01_md nvdata_file:dir r_dir_perms;
+allow k01_md nvdata_file:file r_file_perms;
+allow k01_fsd k01_fsd_device:chr_file rw_file_perms;
+allow k01_fsd { nvdata_file protect_f_data_file protect_s_data_file }:dir create_dir_perms;
+allow k01_fsd { nvdata_file protect_f_data_file protect_s_data_file }:file create_file_perms;
+allow k01_fsd self:capability { chown fowner };
+allow k01_mux k01_mux_device:chr_file rw_file_perms;
+allow k01_mux self:capability { setuid setgid chown fowner };
+allow k01_mux k01_radio_dir:dir rw_dir_perms;
+allow k01_mux k01_radio_dir:lnk_file create_file_perms;
+create_pty(k01_mux)
+allow k01_mux k01_mux_devpts:chr_file setattr;
+allow { k01_gate rild } k01_radio_dir:dir search;
+allow { k01_gate rild } k01_radio_dir:lnk_file r_file_perms;
+allow k01_gate k01_mux_devpts:chr_file getattr;
+allow rild k01_mux_devpts:chr_file rw_file_perms;
+allowxperm rild k01_mux_devpts:chr_file ioctl unpriv_tty_ioctls;
+allow rild k01_md_device:chr_file rw_file_perms;
+get_prop({ k01_md k01_fsd }, radio_prop)
+set_prop(k01_mux, radio_prop)

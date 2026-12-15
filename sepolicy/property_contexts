@@ -1,2 +1,5 @@
 persist.mtk.wcn.combo.chipid u:object_r:k01_wmt_prop:s0 exact string
 service.wcn.driver.ready u:object_r:k01_wmt_prop:s0 exact string
+vendor.k01.nvready u:object_r:k01_gate_prop:s0 exact string
+vendor.k01.md u:object_r:k01_gate_prop:s0 exact string
+mtk.md1.status u:object_r:k01_md_prop:s0 exact string

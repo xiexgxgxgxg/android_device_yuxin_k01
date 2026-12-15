@@ -5,3 +5,11 @@
 /dev/wmtWifi    u:object_r:k01_wifi_device:s0
 /dev/stpbt    u:object_r:k01_stpbt_device:s0
 /(vendor|system/vendor)/bin/hw/android\.hardware\.bluetooth@1\.0-service\.k01    u:object_r:hal_bluetooth_default_exec:s0
+/(vendor|system/vendor)/bin/k01_md_gate    u:object_r:k01_gate_exec:s0
+/(vendor|system/vendor)/bin/k01-radio/ccci_fsd    u:object_r:k01_fsd_exec:s0
+/(vendor|system/vendor)/bin/k01-radio/ccci_mdinit    u:object_r:k01_md_exec:s0
+/(vendor|system/vendor)/bin/k01-radio/gsm0710muxd    u:object_r:k01_mux_exec:s0
+/dev/ccci_fs    u:object_r:k01_fsd_device:s0
+/dev/ccci_(monitor|ipc_5|ioctl0|ioctl1|system|rpc)    u:object_r:k01_md_device:s0
+/dev/ttyC0    u:object_r:k01_mux_device:s0
+/dev/radio(/.*)?    u:object_r:k01_radio_dir:s0
