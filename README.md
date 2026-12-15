@@ -12,6 +12,7 @@ Build xiexgxgxgxg/android_kernel_yuxin_k01 on lineage-18.1 using build-k01-linea
     git -C packages/apps/LineageParts apply "$PWD/device/yuxin/k01/patches/lineageparts-navbar.patch"
     git -C packages/apps/Settings apply "$PWD/device/yuxin/k01/patches/settings-dumpstate.patch"
     git -C packages/apps/Settings apply "$PWD/device/yuxin/k01/patches/settings-usb-roles.patch"
+    git -C packages/apps/Settings apply "$PWD/device/yuxin/k01/patches/settings-developer-rendering.patch"
     device/yuxin/k01/install-kernel.py /absolute/kernel-out/arch/arm64/boot/Image.gz-dtb
     source build/envsetup.sh
     lunch lineage_k01-eng

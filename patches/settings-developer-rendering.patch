@@ -1,0 +1,12 @@
+diff --git a/AndroidManifest.xml b/AndroidManifest.xml
+index 542305ce0e..4639b18efa 100644
+--- a/AndroidManifest.xml
++++ b/AndroidManifest.xml
+@@ -1934,6 +1934,7 @@
+ 
+         <activity
+             android:name="Settings$DevelopmentSettingsDashboardActivity"
++            android:hardwareAccelerated="false"
+             android:label="@string/development_settings_title"
+             android:icon="@drawable/ic_settings_development"
+             android:enabled="false">
