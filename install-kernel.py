@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Stage only a self-describing YUXIN 3.18.140 kernel with a matching appended FDT."""
+"""Stage only a self-describing YUXIN 3.18.140-xiecore kernel with a matching appended FDT."""
 import pathlib, struct, sys, zlib
 blob = pathlib.Path(sys.argv[1]).read_bytes()
 gz = zlib.decompressobj(31)
 image = gz.decompress(blob)
 dt = gz.unused_data
-if not gz.eof or image[56:60] != b'ARM\x64' or b'Linux version 3.18.140' not in image:
-    sys.exit('Expected ARM64 Linux 3.18.140')
+if not gz.eof or image[56:60] != b'ARM\x64' or b'Linux version 3.18.140-xiecore ' not in image:
+    sys.exit('Expected ARM64 Linux 3.18.140-xiecore')
 if dt[:4] != b'\xd0\x0d\xfe\xed' or struct.unpack_from('>I', dt, 4)[0] != len(dt) or b'reconstructed,ft6x36-readback' not in dt:
     sys.exit('Expected the K01 appended DTB')
 config = zlib.decompress(image.split(b'IKCFG_ST', 1)[1],31).decode().splitlines()
@@ -19,4 +19,4 @@ out = pathlib.Path(__file__).resolve().parent / 'prebuilt' / 'Image.gz-dtb'
 out.parent.mkdir(exist_ok=True)
 if not out.exists() or out.read_bytes() != blob:
     out.write_bytes(blob)
-print('YUXIN 3.18.140, verified built-in config and appended K01 FDT')
+print('YUXIN 3.18.140-xiecore, verified built-in config and appended K01 FDT')
