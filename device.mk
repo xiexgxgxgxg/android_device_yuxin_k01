@@ -42,3 +42,7 @@ PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
     logd.logpersistd.rotate_kbytes=1024 \
     logd.logpersistd.size=3
 endif
+
+# Start WifiService before Lineage profiles register their network triggers.
+PRODUCT_COPY_FILES += \
+    frameworks/native/data/etc/android.hardware.wifi.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.wifi.xml
