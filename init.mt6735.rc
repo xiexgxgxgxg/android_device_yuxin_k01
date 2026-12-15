@@ -36,3 +36,7 @@ service vendor.k01-conn /vendor/bin/6620_launcher -p /vendor/firmware/
     user system
     group system
     disabled
+
+# Do not attach a shell to the translator UART on engineering builds.
+on property:init.svc.console=running
+    stop console
