@@ -9,6 +9,7 @@ Build xiexgxgxgxg/android_kernel_yuxin_k01 on lineage-18.1 using build-k01-linea
     git -C system/bt apply "$PWD/device/yuxin/k01/patches/bt-k01-feature-pages.patch"
     git -C packages/providers/ContactsProvider apply "$PWD/device/yuxin/k01/patches/contacts-calllog.patch"
     git -C packages/apps/Bluetooth apply "$PWD/device/yuxin/k01/patches/bluetooth-opp.patch"
+    git -C packages/apps/LineageParts apply "$PWD/device/yuxin/k01/patches/lineageparts-navbar.patch"
     device/yuxin/k01/install-kernel.py /absolute/kernel-out/arch/arm64/boot/Image.gz-dtb
     source build/envsetup.sh
     lunch lineage_k01-eng
