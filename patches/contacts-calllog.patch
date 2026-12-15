@@ -1,0 +1,19 @@
+diff --git a/src/com/android/providers/contacts/CallLogDatabaseHelper.java b/src/com/android/providers/contacts/CallLogDatabaseHelper.java
+index 60aaa740..08b77a9f 100644
+--- a/src/com/android/providers/contacts/CallLogDatabaseHelper.java
++++ b/src/com/android/providers/contacts/CallLogDatabaseHelper.java
+@@ -206,8 +206,12 @@ public class CallLogDatabaseHelper {
+                 upgradeToVersion4(db);
+             }
+ 
+-            if (oldVersion < 5) {
+-                upgradeToVersion5(db);
++            // Some MediaTek v5 databases predate the transcription column.
++            try (android.database.Cursor columns =
++                    db.rawQuery("SELECT * FROM calls LIMIT 0", null)) {
++                if (columns.getColumnIndex(Voicemails.TRANSCRIPTION_STATE) == -1) {
++                    upgradeToVersion5(db);
++                }
+             }
+ 
+             if (oldVersion < 6) {
