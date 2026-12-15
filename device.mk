@@ -32,3 +32,11 @@ $(call inherit-product, vendor/yuxin/k01/yuxin_k01-vendor.mk)
 PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
     ro.adb.nonblocking_ffs=false \
     sys.usb.ffs.aio_compat=true
+
+# Bound persistent diagnostics to three 1 MiB files on engineering builds.
+ifeq ($(TARGET_BUILD_VARIANT),eng)
+PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
+    persist.logd.logpersistd=logcatd \
+    logd.logpersistd.rotate_kbytes=1024 \
+    logd.logpersistd.size=3
+endif
