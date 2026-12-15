@@ -1,17 +1,44 @@
 diff --git a/device/src/controller.cc b/device/src/controller.cc
-index 32f418a70..1dc087b04 100644
+index ce19f5ca3..26bdb69b8 100644
 --- a/device/src/controller.cc
 +++ b/device/src/controller.cc
-@@ -144,6 +144,12 @@ static future_t* start_up(void) {
-       features_classic, MAX_FEATURES_CLASSIC_PAGE_COUNT);
+@@ -21,6 +21,7 @@
+ #include "device/include/controller.h"
  
-   CHECK(page_number == 0);
-+  // The K01 MT6627 firmware reports a phantom feature page 2. Requests
-+  // for that page return HCI_ERR_PARAM_OUT_OF_RANGE and abort Android.
-+  if (property_get_bool("ro.vendor.bluetooth.k01_cap_feature_pages", false) &&
-+      last_features_classic_page_index > 1) {
-+    last_features_classic_page_index = 1;
-+  }
-   page_number++;
+ #include <base/logging.h>
++#include <cutils/properties.h>
  
-   // Inform the controller what page 0 features we support, based on what
+ #include "bt_target.h"
+ #include "bt_types.h"
+@@ -174,6 +175,10 @@ static future_t* start_up(void) {
+ 
+   // Done telling the controller about what page 0 features we support
+   // Request the remaining feature pages
++  // K01 reports page 2 on both earlier pages but rejects it with status 0x30.
++  char product[PROPERTY_VALUE_MAX];
++  property_get("ro.product.device", product, "");
++  const bool k01 = !strcmp(product, "k01");
+   while (page_number <= last_features_classic_page_index &&
+          page_number < MAX_FEATURES_CLASSIC_PAGE_COUNT) {
+     response = AWAIT_COMMAND(
+@@ -182,6 +187,8 @@ static future_t* start_up(void) {
+         response, &page_number, &last_features_classic_page_index,
+         features_classic, MAX_FEATURES_CLASSIC_PAGE_COUNT);
+ 
++    if (k01 && page_number == 1 && last_features_classic_page_index > 1)
++      last_features_classic_page_index = 1;
+     page_number++;
+   }
+ 
+@@ -230,6 +237,11 @@ static future_t* start_up(void) {
+           response, &ble_resolving_list_max_size);
+     }
+ 
++    // The MT6797 firmware advertises LE data length extension but hangs
++    // on LE Read Maximum Data Length.
++    if (property_get_bool("ro.vendor.bluetooth.le_data_length_broken", false)) {
++      features_ble.as_array[0] &= ~0x20;
++    }
+     if (HCI_LE_DATA_LEN_EXT_SUPPORTED(features_ble.as_array)) {
+       response =
+           AWAIT_COMMAND(packet_factory->make_ble_read_maximum_data_length());
