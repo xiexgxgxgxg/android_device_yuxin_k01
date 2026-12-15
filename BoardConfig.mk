@@ -47,6 +47,7 @@ BOARD_KERNEL_CMDLINE += androidboot.init_fatal_reboot_target=recovery
 endif
 
 # Built-in MediaTek Gen2 WLAN uses the WMT control node.
+BOARD_WLAN_DEVICE := MediaTek
 WIFI_DRIVER_STATE_CTRL_PARAM := "/dev/wmtWifi"
 WIFI_DRIVER_STATE_ON := "1"
 WIFI_DRIVER_STATE_OFF := "0"
