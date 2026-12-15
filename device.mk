@@ -77,7 +77,8 @@ PRODUCT_PROPERTY_OVERRIDES += \
 K01_AUDIO_POLICY := frameworks/av/services/audiopolicy/config
 PRODUCT_COPY_FILES += \
     $(K01_AUDIO_POLICY)/audio_policy_configuration_generic.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_policy_configuration.xml \
-    $(foreach name,primary_audio_policy_configuration r_submix_audio_policy_configuration audio_policy_volumes default_volume_tables surround_sound_configuration_5_0,\
+    $(LOCAL_PATH)/k01_primary_audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/primary_audio_policy_configuration.xml \
+    $(foreach name,r_submix_audio_policy_configuration audio_policy_volumes default_volume_tables surround_sound_configuration_5_0,\
         $(K01_AUDIO_POLICY)/$(name).xml:$(TARGET_COPY_OUT_VENDOR)/etc/$(name).xml)
 
 # Register the platform software decoders, including Vorbis for system sounds.
