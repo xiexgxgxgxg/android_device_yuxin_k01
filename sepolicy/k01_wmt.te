@@ -12,3 +12,9 @@ allow hal_wifi_default k01_wifi_device:chr_file rw_file_perms;
 # Legacy loader and launcher exchange chip detection and readiness.
 vendor_internal_prop(k01_wmt_prop)
 set_prop(k01_wmt, k01_wmt_prop)
+
+# The factory volume already carries this label. The Gen2 driver reads
+# calibration directly without passing through the old userdata symlink.
+type nvdata_file, file_type;
+allow kernel nvdata_file:dir search;
+allow kernel nvdata_file:file r_file_perms;
