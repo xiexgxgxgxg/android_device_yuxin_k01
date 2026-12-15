@@ -27,3 +27,8 @@ PRODUCT_PACKAGES += \
 
 $(call inherit-product, hardware/yuxin/k01/hardware.mk)
 $(call inherit-product, vendor/yuxin/k01/yuxin_k01-vendor.mk)
+
+# Use synchronous FunctionFS on the legacy MediaTek USB gadget.
+PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
+    ro.adb.nonblocking_ffs=false \
+    sys.usb.ffs.aio_compat=true
