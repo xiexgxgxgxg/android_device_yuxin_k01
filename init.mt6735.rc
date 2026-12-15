@@ -16,6 +16,9 @@ on init
     setprop sys.usb.ffs.aio_compat 1
 
 on post-fs-data
+    mkdir /data/vendor/wifi 0770 wifi wifi
+    mkdir /data/vendor/wifi/wpa 0770 wifi wifi
+    mkdir /data/vendor/wifi/wpa/sockets 0770 wifi wifi
     start vendor.k01-wmt
 
 service vendor.k01-wmt /vendor/bin/wmt_loader

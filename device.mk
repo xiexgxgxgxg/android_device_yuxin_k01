@@ -90,3 +90,5 @@ PRODUCT_COPY_FILES += \
 
 PRODUCT_PACKAGES += android.hardware.wifi@1.0-service wpa_supplicant libwpa_client
 PRODUCT_PROPERTY_OVERRIDES += wifi.interface=wlan0
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/wpa_supplicant.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/wpa_supplicant.conf
