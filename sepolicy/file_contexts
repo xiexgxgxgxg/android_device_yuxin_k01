@@ -14,3 +14,4 @@
 /dev/ttyC0    u:object_r:k01_mux_device:s0
 /dev/radio(/.*)?    u:object_r:k01_radio_dir:s0
 /(vendor|system/vendor)/bin/hw/k01-rild    u:object_r:rild_exec:s0
+/(vendor|system/vendor)/bin/hw/android\.hardware\.gatekeeper@1\.0-service\.software    u:object_r:hal_gatekeeper_default_exec:s0
