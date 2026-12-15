@@ -71,3 +71,10 @@ PRODUCT_PROPERTY_OVERRIDES += \
     persist.radio.multisim.config=dsds \
     ro.mtk_enable_md1=1 \
     ro.mtk_lte_support=1
+
+# The Android 11 policy engine loads legacy stream curves via XInclude.
+K01_AUDIO_POLICY := frameworks/av/services/audiopolicy/config
+PRODUCT_COPY_FILES += \
+    $(K01_AUDIO_POLICY)/audio_policy_configuration_generic.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_policy_configuration.xml \
+    $(foreach name,primary_audio_policy_configuration r_submix_audio_policy_configuration audio_policy_volumes default_volume_tables surround_sound_configuration_5_0,\
+        $(K01_AUDIO_POLICY)/$(name).xml:$(TARGET_COPY_OUT_VENDOR)/etc/$(name).xml)
