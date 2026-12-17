@@ -13,6 +13,7 @@ Build xiexgxgxgxg/android_kernel_yuxin_k01 on lineage-18.1 using build-k01-linea
     git -C packages/apps/Settings apply "$PWD/device/yuxin/k01/patches/settings-dumpstate.patch"
     git -C packages/apps/Settings apply "$PWD/device/yuxin/k01/patches/settings-usb-roles.patch"
     git -C packages/apps/Settings apply "$PWD/device/yuxin/k01/patches/settings-developer-rendering.patch"
+    git -C packages/apps/Settings apply "$PWD/device/yuxin/k01/patches/settings-home.patch"
     git -C frameworks/libs/systemui apply "$PWD/device/yuxin/k01/patches/iconloader-canvas.patch"
     git -C packages/apps/Trebuchet apply "$PWD/device/yuxin/k01/patches/trebuchet-canvas.patch"
     git -C frameworks/base apply "$PWD/device/yuxin/k01/patches/keyguard-date.patch"

@@ -1,0 +1,10 @@
+--- a/AndroidManifest.xml
++++ b/AndroidManifest.xml
+@@ -124,6 +124,7 @@
+         <!-- Settings -->
+
+         <activity android:name=".homepage.SettingsHomepageActivity"
++                  android:hardwareAccelerated="false"
+                   android:label="@string/settings_label_launcher"
+                   android:theme="@style/Theme.Settings.Home"
+                   android:taskAffinity="com.android.settings.root"
