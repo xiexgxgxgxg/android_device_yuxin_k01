@@ -92,3 +92,8 @@ on property:sys.usb.config=ptp,adb && property:sys.usb.configfs=0
     write /sys/class/android_usb/android0/enable 1
     start adbd
     setprop sys.usb.state ${sys.usb.config}
+
+# React to short swipes without pinning cores online or changing thermal limits.
+on boot
+    write /proc/hps/input_boost_cpu_num 3
+    write /sys/devices/system/cpu/cpufreq/interactive/go_hispeed_load 85
