@@ -119,7 +119,12 @@ internal object ImsNetworkState {
         val addresses = lp.linkAddresses
             .map { it.address }
             .filter { !it.isAnyLocalAddress && !it.isLoopbackAddress }
-            .sortedBy { if (it is Inet6Address) 0 else 1 }
+            // IMS needs the globally routable PDP address for SIP. A link-local
+            // address can remain in LinkProperties while the global address is
+            // being configured, so only use it as the final fallback.
+            .sortedWith(compareBy<InetAddress> {
+                if (it.isLinkLocalAddress) 1 else 0
+            }.thenBy { if (it is Inet6Address) 0 else 1 })
         val sameFamily = peerAddress?.let { peer ->
             addresses.filter { candidate ->
                 (candidate is Inet6Address) == (peer is Inet6Address)
