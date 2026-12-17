@@ -1,0 +1,15 @@
+diff --git a/packages/SystemUI/src/com/android/keyguard/KeyguardSliceView.java b/packages/SystemUI/src/com/android/keyguard/KeyguardSliceView.java
+index f639c880c97..74d18e03618 100644
+--- a/packages/SystemUI/src/com/android/keyguard/KeyguardSliceView.java
++++ b/packages/SystemUI/src/com/android/keyguard/KeyguardSliceView.java
+@@ -502,7 +502,9 @@ public class KeyguardSliceView extends LinearLayout implements View.OnClickListe
+             for (int i = 0; i < childCount; i++) {
+                 View child = getChildAt(i);
+                 if (child instanceof KeyguardSliceTextView) {
+-                    ((KeyguardSliceTextView) child).setMaxWidth(width / 3);
++                    // A single date can use the full row on compact displays.
++                    ((KeyguardSliceTextView) child).setMaxWidth(
++                            childCount == 1 ? width : width / 3);
+                 }
+             }
+             super.onMeasure(widthMeasureSpec, heightMeasureSpec);
