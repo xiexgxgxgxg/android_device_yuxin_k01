@@ -1,0 +1,10 @@
+<resources>
+    <!-- Leave room for the lock glyph above the clock on the 320 px display. -->
+    <dimen name="keyguard_lock_padding">2dp</dimen>
+    <dimen name="keyguard_lock_height">28dp</dimen>
+    <dimen name="keyguard_clock_lock_margin">6dp</dimen>
+    <dimen name="keyguard_clock_notifications_margin">10dp</dimen>
+    <dimen name="widget_big_font_size">44dp</dimen>
+    <dimen name="widget_label_font_size">14dp</dimen>
+    <dimen name="widget_vertical_padding">8dp</dimen>
+</resources>

@@ -1,0 +1,5 @@
+runtime_resource_overlay {
+    name: "K01SystemUIOverlay",
+    certificate: "platform",
+    product_specific: true,
+}

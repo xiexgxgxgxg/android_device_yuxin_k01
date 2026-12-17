@@ -121,3 +121,4 @@ PRODUCT_PACKAGES += K01PhhIms K01PhhImsOverlay K01VolteOverlay K01CarrierConfigO
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.telephony.ims.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.telephony.ims.xml \
     $(LOCAL_PATH)/PhhIms/privapp-permissions-phhims.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/permissions/privapp-permissions-phhims.xml
+PRODUCT_PACKAGES += K01SystemUIOverlay
