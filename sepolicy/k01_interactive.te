@@ -2,3 +2,5 @@
 type k01_proc_input_boost, fs_type, proc_type;
 type k01_sysfs_hispeed_load, fs_type, sysfs_type;
 allow init { k01_proc_input_boost k01_sysfs_hispeed_load }:file { open write };
+# Preserve the ownership and mode assigned by the platform init script.
+allow init k01_sysfs_hispeed_load:file setattr;
