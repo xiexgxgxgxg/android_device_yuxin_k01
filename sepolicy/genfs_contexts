@@ -1,3 +1,5 @@
 genfscon sysfs /devices/platform/battery/power_supply u:object_r:sysfs_batteryinfo:s0
 genfscon sysfs /devices/platform/leds-mt65xx/leds/lcd-backlight u:object_r:sysfs_leds:s0
 genfscon sysfs /kernel/ccci u:object_r:k01_ccci_sysfs:s0
+genfscon proc /hps/input_boost_cpu_num u:object_r:k01_proc_input_boost:s0
+genfscon sysfs /devices/system/cpu/cpufreq/interactive/go_hispeed_load u:object_r:k01_sysfs_hispeed_load:s0

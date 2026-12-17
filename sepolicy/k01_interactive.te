@@ -1,0 +1,4 @@
+# Only init programs these two thresholds at boot.
+type k01_proc_input_boost, fs_type, proc_type;
+type k01_sysfs_hispeed_load, fs_type, sysfs_type;
+allow init { k01_proc_input_boost k01_sysfs_hispeed_load }:file { open write };
