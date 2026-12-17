@@ -75,7 +75,7 @@ internal class ImsTransportGuard(
             null
         }
 
-        val present = lp?.linkAddresses?.any { it.address == localAddress } == true
+        val present = lp != null && localAddress in ImsNetworkState.usableLocalAddresses(lp)
         if (!present) {
             Rlog.w(
                 tag,

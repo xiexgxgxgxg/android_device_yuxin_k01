@@ -12,6 +12,8 @@ import android.telephony.ims.stub.ImsRegistrationImplBase.REGISTRATION_TECH_IWLA
 import android.telephony.ims.stub.ImsRegistrationImplBase.REGISTRATION_TECH_LTE
 import java.net.Inet6Address
 import java.net.InetAddress
+import java.net.NetworkInterface
+import java.net.SocketException
 
 internal sealed class ImsNetworkEndpointResolution {
     data class Success(
@@ -111,29 +113,33 @@ internal object ImsNetworkState {
         return found
     }
 
+    // MTK reports the interface identifier before the IPv6 router advertisement.
+    // Android 11 may never refresh LinkProperties after SLAAC completes.
+    fun usableLocalAddresses(lp: LinkProperties): List<InetAddress> {
+        val reported = lp.linkAddresses.map { it.address }
+        val iface = lp.interfaceName
+        val assigned = if (iface != null && iface.startsWith("ccmni")) {
+            try {
+                NetworkInterface.getByName(iface)?.inetAddresses?.toList().orEmpty()
+            } catch (_: SocketException) {
+                emptyList<InetAddress>()
+            }
+        } else emptyList()
+        return (reported + assigned).distinct().filter {
+            !it.isAnyLocalAddress && !it.isLoopbackAddress &&
+                !it.isMulticastAddress && !it.isLinkLocalAddress
+        }.sortedBy { if (it is Inet6Address) 0 else 1 }
+    }
+
     fun getImsLocalAddress(
         lp: LinkProperties,
         ipVersionPolicy: SipIpVersionPolicy = SipIpVersionPolicy.ANY,
         peerAddress: InetAddress? = null
     ): InetAddress? {
-        val addresses = lp.linkAddresses
-            .map { it.address }
-            .filter { !it.isAnyLocalAddress && !it.isLoopbackAddress }
-            // IMS needs the globally routable PDP address for SIP. A link-local
-            // address can remain in LinkProperties while the global address is
-            // being configured, so only use it as the final fallback.
-            .sortedWith(compareBy<InetAddress> {
-                if (it.isLinkLocalAddress) 1 else 0
-            }.thenBy { if (it is Inet6Address) 0 else 1 })
-        val sameFamily = peerAddress?.let { peer ->
-            addresses.filter { candidate ->
-                (candidate is Inet6Address) == (peer is Inet6Address)
-            }
-        }.orEmpty()
-        return sameFamily.firstOrNull(ipVersionPolicy::accepts)
-            ?: addresses.firstOrNull(ipVersionPolicy::accepts)
-            ?: sameFamily.firstOrNull()
-            ?: addresses.firstOrNull()
+        val addresses = usableLocalAddresses(lp).filter {
+            peerAddress == null || (it is Inet6Address) == (peerAddress is Inet6Address)
+        }
+        return addresses.firstOrNull(ipVersionPolicy::accepts) ?: addresses.firstOrNull()
     }
 
     fun resolveEndpoint(
