@@ -1,0 +1,15 @@
+diff --git a/iconloaderlib/src/com/android/launcher3/icons/BitmapRenderer.java b/iconloaderlib/src/com/android/launcher3/icons/BitmapRenderer.java
+index 5751ed95..6eae0b03 100644
+--- a/iconloaderlib/src/com/android/launcher3/icons/BitmapRenderer.java
++++ b/iconloaderlib/src/com/android/launcher3/icons/BitmapRenderer.java
+@@ -30,7 +30,9 @@ import android.os.Build.VERSION_CODES;
+  */
+ public interface BitmapRenderer {
+ 
+-    boolean USE_HARDWARE_BITMAP = Build.VERSION.SDK_INT >= Build.VERSION_CODES.P;
++    // K01 renders the launcher on a software canvas, including cached icons.
++    boolean USE_HARDWARE_BITMAP = Build.VERSION.SDK_INT >= Build.VERSION_CODES.P
++            && !"k01".equals(Build.DEVICE);
+ 
+     static Bitmap createSoftwareBitmap(int width, int height, BitmapRenderer renderer) {
+         GraphicsUtils.noteNewBitmapCreated();

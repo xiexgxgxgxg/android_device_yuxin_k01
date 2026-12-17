@@ -1,0 +1,26 @@
+diff --git a/quickstep/AndroidManifest-launcher.xml b/quickstep/AndroidManifest-launcher.xml
+index 60afddb0a..f92dfbc85 100644
+--- a/quickstep/AndroidManifest-launcher.xml
++++ b/quickstep/AndroidManifest-launcher.xml
+@@ -44,6 +44,7 @@
+         -->
+         <activity
+             android:name="com.android.launcher3.uioverrides.QuickstepLauncher"
++            android:hardwareAccelerated="false"
+             android:launchMode="singleTask"
+             android:clearTaskOnLaunch="true"
+             android:stateNotNeeded="true"
+diff --git a/quickstep/recents_ui_overrides/src/com/android/quickstep/views/TaskThumbnailView.java b/quickstep/recents_ui_overrides/src/com/android/quickstep/views/TaskThumbnailView.java
+index 9e97a695a..a87ae16e6 100644
+--- a/quickstep/recents_ui_overrides/src/com/android/quickstep/views/TaskThumbnailView.java
++++ b/quickstep/recents_ui_overrides/src/com/android/quickstep/views/TaskThumbnailView.java
+@@ -166,6 +166,9 @@ public class TaskThumbnailView extends View implements PluginListener<OverviewSc
+     public void refresh() {
+         if (mThumbnailData != null && mThumbnailData.thumbnail != null) {
+             Bitmap bm = mThumbnailData.thumbnail;
++            if (bm.getConfig() == Bitmap.Config.HARDWARE && !isHardwareAccelerated()) {
++                bm = bm.copy(Bitmap.Config.ARGB_8888, false);
++            }
+             bm.prepareToDraw();
+             mBitmapShader = new BitmapShader(bm, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP);
+             mPaint.setShader(mBitmapShader);
