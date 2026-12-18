@@ -1,0 +1,49 @@
+diff --git a/quickstep/src/com/android/launcher3/QuickstepAppTransitionManagerImpl.java b/quickstep/src/com/android/launcher3/QuickstepAppTransitionManagerImpl.java
+index 1c1f28f4f..8cfdf2c3c 100644
+--- a/quickstep/src/com/android/launcher3/QuickstepAppTransitionManagerImpl.java
++++ b/quickstep/src/com/android/launcher3/QuickstepAppTransitionManagerImpl.java
+@@ -209,6 +209,11 @@ public abstract class QuickstepAppTransitionManagerImpl extends LauncherAppTrans
+      */
+     @Override
+     public ActivityOptions getActivityLaunchOptions(Launcher launcher, View v) {
++        // Avoid scaling two full surfaces and an adaptive icon in software on K01.
++        if ("k01".equals(android.os.Build.DEVICE) && !isLaunchingFromRecents(v, null)) {
++            return ActivityOptions.makeCustomAnimation(launcher,
++                    R.anim.k01_launch_enter, R.anim.k01_launch_hold);
++        }
+         if (hasControlRemoteAppTransitionPermission()) {
+             boolean fromRecents = isLaunchingFromRecents(v, null /* targets */);
+             mAppLaunchRunner = new AppLaunchAnimationRunner(mHandler, v);
+diff --git a/res/anim/k01_launch_enter.xml b/res/anim/k01_launch_enter.xml
+new file mode 100644
+index 000000000..50e6386ff
+--- /dev/null
++++ b/res/anim/k01_launch_enter.xml
+@@ -0,0 +1,15 @@
++<?xml version="1.0" encoding="utf-8"?>
++<set xmlns:android="http://schemas.android.com/apk/res/android"
++    android:shareInterpolator="false"
++    android:zAdjustment="top">
++    <alpha
++        android:duration="210"
++        android:fromAlpha="0.0"
++        android:toAlpha="1.0"
++        android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
++    <translate
++        android:duration="240"
++        android:fromYDelta="4%"
++        android:toYDelta="0%"
++        android:interpolator="@android:interpolator/linear_out_slow_in" />
++</set>
+diff --git a/res/anim/k01_launch_hold.xml b/res/anim/k01_launch_hold.xml
+new file mode 100644
+index 000000000..ec8c45338
+--- /dev/null
++++ b/res/anim/k01_launch_hold.xml
+@@ -0,0 +1,6 @@
++<?xml version="1.0" encoding="utf-8"?>
++<alpha xmlns:android="http://schemas.android.com/apk/res/android"
++    android:duration="240"
++    android:fromAlpha="1.0"
++    android:toAlpha="1.0"
++    android:interpolator="@android:interpolator/fast_out_slow_in" />
