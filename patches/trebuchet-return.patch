@@ -1,0 +1,58 @@
+diff --git a/quickstep/src/com/android/launcher3/QuickstepAppTransitionManagerImpl.java b/quickstep/src/com/android/launcher3/QuickstepAppTransitionManagerImpl.java
+--- a/quickstep/src/com/android/launcher3/QuickstepAppTransitionManagerImpl.java
++++ b/quickstep/src/com/android/launcher3/QuickstepAppTransitionManagerImpl.java
+@@ -91,4 +91,5 @@
+ import com.android.systemui.shared.system.RemoteAnimationTargetCompat;
+ import com.android.systemui.shared.system.SyncRtSurfaceTransactionApplierCompat.SurfaceParams;
++import com.android.systemui.shared.system.TransactionCompat;
+ import com.android.systemui.shared.system.WindowManagerWrapper;
+
+@@ -805,4 +806,36 @@
+     }
+
++    // The K01 workspace uses Canvas, so it has no RenderThread frame callback.
++    // Reverse k01_launch_enter directly on the closing application surfaces.
++    private Animator createK01ReturnAnimator(RemoteAnimationTargetCompat[] targets) {
++        ValueAnimator animator = ValueAnimator.ofFloat(0f, 1f);
++        animator.setDuration(240);
++        animator.setInterpolator(LINEAR);
++        Interpolator translation = new android.view.animation.PathInterpolator(0f, 0f, 0.2f, 1f);
++        Interpolator fade = new android.view.animation.AccelerateDecelerateInterpolator();
++        TransactionCompat transaction = new TransactionCompat();
++        animator.addUpdateListener(frame -> {
++            float remaining = 1f - frame.getAnimatedFraction();
++            float offset = 0.04f * (1f - translation.getInterpolation(remaining));
++            float alpha = fade.getInterpolation(Math.min(1f, remaining * 240f / 210f));
++            for (RemoteAnimationTargetCompat target : targets) {
++                if (!target.leash.isValid()) continue;
++                transaction.show(target.leash);
++                if (target.mode == MODE_CLOSING) {
++                    Rect bounds = target.localBounds;
++                    float x = bounds == null ? target.position.x : bounds.left;
++                    float y = bounds == null ? target.position.y : bounds.top;
++                    transaction.setPosition(target.leash, x,
++                            y + target.screenSpaceBounds.height() * offset);
++                    transaction.setAlpha(target.leash, alpha);
++                } else if (target.mode == MODE_OPENING) {
++                    transaction.setAlpha(target.leash, 1f);
++                }
++            }
++            transaction.apply();
++        });
++        return animator;
++    }
++
+     private boolean hasControlRemoteAppTransitionPermission() {
+         return mLauncher.checkSelfPermission(CONTROL_REMOTE_APP_TRANSITION_PERMISSION)
+@@ -858,4 +891,11 @@
+             }
+
++            if (anim == null && !mFromUnlock && "k01".equals(Build.DEVICE)
++                    && launcherIsATargetWithMode(appTargets, MODE_OPENING)
++                    && !mLauncher.getStateManager().getState().overviewUi) {
++                anim = new AnimatorSet();
++                anim.play(createK01ReturnAnimator(appTargets));
++            }
++
+             if (anim == null) {
+                 anim = new AnimatorSet();
