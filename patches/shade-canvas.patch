@@ -1,0 +1,16 @@
+diff --git a/packages/SystemUI/src/com/android/systemui/statusbar/phone/NotificationShadeWindowController.java b/packages/SystemUI/src/com/android/systemui/statusbar/phone/NotificationShadeWindowController.java
+index 91a6b5d720e..4b10e03c794 100644
+--- a/packages/SystemUI/src/com/android/systemui/statusbar/phone/NotificationShadeWindowController.java
++++ b/packages/SystemUI/src/com/android/systemui/statusbar/phone/NotificationShadeWindowController.java
+@@ -208,6 +208,11 @@ public class NotificationShadeWindowController implements Callback, Dumpable,
+         mLp.setFitInsetsTypes(0 /* types */);
+         mLp.softInputMode = LayoutParams.SOFT_INPUT_ADJUST_RESIZE;
+         mLp.setTitle("NotificationShade");
++        // Avoid running the full-screen translucent shade through SwiftShader.
++        // Keep the requested window format while ViewRootImpl uses Canvas.
++        if ("k01".equals(android.os.Build.DEVICE)) {
++            mLp.privateFlags |= LayoutParams.PRIVATE_FLAG_FAKE_HARDWARE_ACCELERATED;
++        }
+         mLp.packageName = mContext.getPackageName();
+         mLp.layoutInDisplayCutoutMode = LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS;
+ 

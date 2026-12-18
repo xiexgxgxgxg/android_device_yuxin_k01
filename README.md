@@ -18,6 +18,7 @@ Build xiexgxgxgxg/android_kernel_yuxin_k01 on lineage-18.1 using build-k01-linea
     git -C packages/apps/Trebuchet apply "$PWD/device/yuxin/k01/patches/trebuchet-canvas.patch"
     git -C packages/apps/Trebuchet apply "$PWD/device/yuxin/k01/patches/trebuchet-launch.patch"
     git -C frameworks/base apply "$PWD/device/yuxin/k01/patches/keyguard-date.patch"
+    git -C frameworks/base apply "$PWD/device/yuxin/k01/patches/shade-canvas.patch"
     device/yuxin/k01/install-kernel.py /absolute/kernel-out/arch/arm64/boot/Image.gz-dtb
     source build/envsetup.sh
     lunch lineage_k01-eng
