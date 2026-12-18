@@ -60,7 +60,10 @@ private fun ServiceState.isCellularReadyForPhhIms(
     val ps = phhWwanPsRegistrationForIms() ?: return false
     if (!ps.isRegistered && !ps.isInService) return false
     if (ps.accessNetworkTechnology != TelephonyManager.NETWORK_TYPE_LTE) return false
-    return registeredPlmn != null || !operatorNumeric.isNullOrEmpty()
+    // MD1 can register packet service at home before reporting a PLMN.
+    // Do not require CS operator details for an established home LTE bearer.
+    return ps.registrationState == NetworkRegistrationInfo.REGISTRATION_STATE_HOME ||
+        registeredPlmn != null || !operatorNumeric.isNullOrEmpty()
 }
 
 private fun ServiceState.phhIwlanRegistrationForIms(): NetworkRegistrationInfo? {
