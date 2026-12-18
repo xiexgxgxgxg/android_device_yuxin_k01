@@ -52,10 +52,8 @@ PRODUCT_PACKAGES += \
     android.hardware.keymaster@4.0-service \
     android.hardware.gatekeeper@1.0-service.software
 
-# The engineering build uses the SwiftShader JIT for software rendering.
-ifeq ($(TARGET_BUILD_VARIANT),eng)
+# All K01 variants use SwiftShader, including system_server rendering.
 PRODUCT_REQUIRES_INSECURE_EXECMEM_FOR_SWIFTSHADER := true
-endif
 
 # Trebuchet requests AppWidgetManager when loading the workspace.
 PRODUCT_COPY_FILES += \

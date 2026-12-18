@@ -1,4 +1,2 @@
 # SwiftShader generates native drawing routines at runtime.
-userdebug_or_eng(`
-    allow surfaceflinger self:process execmem;
-')
+allow surfaceflinger self:process execmem;
